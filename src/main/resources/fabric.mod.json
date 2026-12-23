@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "donuttools",
+  "version": "${version}",
+  "name": "DonutTools Safety",
+  "description": "Spending safety: warns before /pay or purchases above your limits.",
+  "authors": ["MrDon"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.mrdon.donuttools.DonutToolsClient"]
+  },
+  "mixins": ["donuttools.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.mrdon.donuttools.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["AbstractContainerScreenAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}
