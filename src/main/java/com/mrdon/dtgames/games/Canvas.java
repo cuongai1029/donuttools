@@ -2,6 +2,9 @@ package com.mrdon.dtgames.games;
 
 /** Tiny drawing surface so every mini game can be simulated and tested without Minecraft. */
 public interface Canvas {
+    /** Draws the real skin head of an online player; false when there is none. */
+    default boolean skin(String name, int x, int y, int size) { return false; }
+
     void fill(int x1, int y1, int x2, int y2, int argb);
     void gradient(int x1, int y1, int x2, int y2, int topArgb, int bottomArgb);
     void text(String s, int x, int y, int argb);

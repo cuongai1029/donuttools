@@ -85,6 +85,6 @@ public final class Gfx {
     }
 
     public static void panel(Canvas c, int x, int y, int w, int h) {
-        c.round(x, y, w, h, 6, PANEL);
+        Scenery.world(c, x, y, w, h);
     }
 }

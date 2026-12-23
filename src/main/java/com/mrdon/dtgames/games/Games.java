@@ -22,18 +22,12 @@ public final class Games {
             new Info("snail", "Snail Marathon", "Races", "Slow, tense and surprisingly close.", 2, C_RACE, (p, r) -> new RaceMatch(RaceMatch.SNAIL, p, r)),
             new Info("battle", "Battle Royale", "Elimination", "Fighters are knocked out every round. Last one standing wins.", 2, C_ELIM, (p, r) -> new EliminationMatch(EliminationMatch.Kind.BATTLE, p, r)),
             new Info("potato", "Hot Potato", "Elimination", "Pass the potato. Whoever holds it when it blows is out.", 2, C_ELIM, (p, r) -> new EliminationMatch(EliminationMatch.Kind.POTATO, p, r)),
-            new Info("chairs", "Musical Chairs", "Elimination", "The music stops, someone has no chair.", 2, C_ELIM, (p, r) -> new EliminationMatch(EliminationMatch.Kind.CHAIRS, p, r)),
+            new Info("chairs", "Musical Chairs", "Elimination", "The music stops, someone has no chair.", 2, C_ELIM, (p, r) -> new ChairsMatch(p, r)),
             new Info("redlight", "Red Light, Green Light", "Elimination", "Move on green, freeze on red. Movers are out.", 2, C_ELIM, (p, r) -> new EliminationMatch(EliminationMatch.Kind.REDLIGHT, p, r)),
             new Info("lava", "Floor is Lava", "Elimination", "The lava keeps rising. Not everybody makes it.", 2, C_ELIM, (p, r) -> new EliminationMatch(EliminationMatch.Kind.LAVA, p, r)),
-            new Info("dice", "Dice Duel", "Duels", "Knockout bracket. Highest roll advances.", 2, C_DUEL, (p, r) -> new BracketMatch(BracketMatch.Kind.DICE, p, r)),
-            new Info("coin", "Coin Flip", "Duels", "Heads or tails, bracket style.", 2, C_DUEL, (p, r) -> new BracketMatch(BracketMatch.Kind.COIN, p, r)),
             new Info("rps", "Rock Paper Scissors", "Duels", "The classic, as a knockout tournament.", 2, C_DUEL, (p, r) -> new BracketMatch(BracketMatch.Kind.RPS, p, r)),
             new Info("arm", "Arm Wrestling", "Duels", "Strongest arm in the server.", 2, C_DUEL, (p, r) -> new BracketMatch(BracketMatch.Kind.ARM, p, r)),
             new Info("sumo", "Sumo Ring", "Duels", "Push your rival out of the ring.", 2, C_DUEL, (p, r) -> new BracketMatch(BracketMatch.Kind.SUMO, p, r)),
-            new Info("plinko", "Plinko", "Luck", "Every player drops a ball. Highest slot wins.", 2, C_LUCK, PlinkoMatch::new),
-            new Info("slots", "Lucky Slots", "Luck", "Three reels, one name. Jackpot!", 2, C_LUCK, SlotsMatch::new),
-            new Info("highcard", "High Card", "Luck", "Everyone draws a card. Highest card wins.", 2, C_LUCK, HighCardMatch::new),
-            new Info("number", "Lucky Number", "Luck", "Guess the secret number. Closest wins.", 2, C_LUCK, LuckyNumberMatch::new),
             new Info("treasure", "Treasure Hunt", "Luck", "Everyone digs a tile. Closest to the treasure wins.", 2, C_LUCK, TreasureMatch::new)
     );
 

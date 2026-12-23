@@ -67,6 +67,7 @@ public final class Sprites {
 
     /** The same name always gets the same character (skin, hair and shirt). */
     public static void face(Canvas c, String name, int x, int y, int size) {
+        if (c.skin(name, x, y, size)) return;
         int h = Math.floorMod(name.toLowerCase(Locale.ROOT).hashCode() * 31, 1 << 20);
         int[] skins = {0xFFF7D0AE, 0xFFE8B088, 0xFFC68660, 0xFF8D5A3B};
         int[] hairs = {0xFF2B2220, 0xFF7A4A24, 0xFFE8C252, 0xFFC8452D, 0xFF6A5ACD, 0xFFE9E9EF};

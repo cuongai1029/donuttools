@@ -317,9 +317,8 @@ public final class DtScreen extends UiScreen {
         int fy = cy + ch - footerH + 4;
         String hint = enough ? "Ready: " + n + " players" : "Add " + (g.minPlayers() - n) + " more player(s)";
         c.text(c.fit(hint, cw - 130), cx, fy + 9, enough ? Gfx.GREEN : Theme.MUTED);
-        button("start", "Start game", cx + cw - 110, fy, 110, 24, true, enough, () ->
-                Minecraft.getInstance().setScreen(new GameScreen(g, new ArrayList<>(Session.players),
-                        Session.prizeDisplay(), Session.announce)));
+        button("start", "Open lobby", cx + cw - 110, fy, 110, 24, true, true, () ->
+                Minecraft.getInstance().setScreen(new LobbyScreen(g)));
     }
 
     private void addFromBox() {

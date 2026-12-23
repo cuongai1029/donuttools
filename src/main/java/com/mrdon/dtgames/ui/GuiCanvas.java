@@ -40,7 +40,7 @@ public final class GuiCanvas implements Canvas {
     public void text(String s, int x, int y, int argb) {
         int c = a(argb);
         if ((c >>> 24) < 4 || s == null || s.isEmpty()) return;
-        g.text(font, s, x, y, c, true);
+        g.text(font, s, x, y, c, light(c));
     }
 
     @Override
@@ -51,8 +51,21 @@ public final class GuiCanvas implements Canvas {
         ps.pushMatrix();
         ps.translate(cx, cy);
         ps.scale(scale, scale);
-        g.text(font, s, -font.width(s) / 2, -font.lineHeight / 2, c, true);
+        g.text(font, s, -font.width(s) / 2, -font.lineHeight / 2, c, light(c));
         ps.popMatrix();
+    }
+
+    private static boolean light(int c) {
+        return ((c >> 16) & 0xFF) * 3 + ((c >> 8) & 0xFF) * 6 + (c & 0xFF) > 1100;
+    }
+
+    @Override
+    public boolean skin(String name, int x, int y, int size) {
+        var connection = net.minecraft.client.Minecraft.getInstance().getConnection();
+        var info = connection == null ? null : connection.getPlayerInfo(name);
+        if (info == null) return false;
+        net.minecraft.client.gui.components.PlayerFaceExtractor.extractRenderState(g, info.getSkin(), x, y, size);
+        return true;
     }
 
     @Override

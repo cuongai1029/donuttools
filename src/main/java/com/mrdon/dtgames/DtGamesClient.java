@@ -24,7 +24,18 @@ public class DtGamesClient implements ClientModInitializer {
                     Minecraft client = Minecraft.getInstance();
                     client.schedule(() -> client.setScreen(new DtScreen()));
                     return 1;
-                })));
+                }).then(ClientCommands.literal("twitch").then(ClientCommands.argument("channel",
+                        com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                    String channel = com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "channel");
+                    Minecraft client = Minecraft.getInstance();
+                    TwitchChat.connect(channel,
+                            name -> client.execute(() -> { if (Session.listening) Session.addPlayer(name); }),
+                            text -> client.execute(() -> {
+                                if (client.player != null) client.gui.getChat().addClientSystemMessage(
+                                        net.minecraft.network.chat.Component.literal(text));
+                            }));
+                    return 1;
+                })))));
 
         KeyMapping open = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.donuttools_games.menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, KeyMapping.Category.register(Identifier.fromNamespaceAndPath("donuttools-games", "main"))));
