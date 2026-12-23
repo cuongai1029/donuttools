@@ -1,23 +1,23 @@
 package com.mrdon.donuttools.ui;
 
-import com.mojang.blaze3d.vertex.PoseStack;
+import org.joml.Matrix3x2fStack;
 import com.mrdon.donuttools.games.Canvas;
 import com.mrdon.donuttools.games.Gfx;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 
-/** Canvas backed by Minecraft's GuiGraphics, with a global alpha multiplier for fades. */
+/** Canvas backed by Minecraft's GuiGraphicsExtractor, with a global alpha multiplier for fades. */
 public final class GuiCanvas implements Canvas {
-    private final GuiGraphics g;
+    private final GuiGraphicsExtractor g;
     private final Font font;
     public float alphaMul = 1f;
 
-    public GuiCanvas(GuiGraphics g, Font font) {
+    public GuiCanvas(GuiGraphicsExtractor g, Font font) {
         this.g = g;
         this.font = font;
     }
 
-    public PoseStack pose() { return g.pose(); }
+    public Matrix3x2fStack pose() { return g.pose(); }
 
     private int a(int c) {
         return alphaMul >= 0.999f ? c : Gfx.alpha(c, alphaMul);
@@ -40,19 +40,19 @@ public final class GuiCanvas implements Canvas {
     public void text(String s, int x, int y, int argb) {
         int c = a(argb);
         if ((c >>> 24) < 4 || s == null || s.isEmpty()) return;
-        g.drawString(font, s, x, y, c, true);
+        g.text(font, s, x, y, c, true);
     }
 
     @Override
     public void textScaled(String s, float cx, float cy, float scale, int argb) {
         int c = a(argb);
         if ((c >>> 24) < 4 || s == null || s.isEmpty() || scale <= 0.01f) return;
-        PoseStack ps = g.pose();
-        ps.pushPose();
-        ps.translate(cx, cy, 0f);
-        ps.scale(scale, scale, 1f);
-        g.drawString(font, s, -font.width(s) / 2, -font.lineHeight / 2, c, true);
-        ps.popPose();
+        Matrix3x2fStack ps = g.pose();
+        ps.pushMatrix();
+        ps.translate(cx, cy);
+        ps.scale(scale, scale);
+        g.text(font, s, -font.width(s) / 2, -font.lineHeight / 2, c, true);
+        ps.popMatrix();
     }
 
     @Override

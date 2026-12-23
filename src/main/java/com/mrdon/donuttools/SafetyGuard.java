@@ -6,11 +6,10 @@ import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -47,7 +46,7 @@ public final class SafetyGuard {
         ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
             if (screen instanceof AbstractContainerScreen<?> acs) {
                 ScreenMouseEvents.allowMouseClick(screen)
-                        .register((s, mx, my, btn) -> allowClick(acs, btn));
+                        .register((s, event) -> allowClick(acs, event.button()));
             }
         });
 
@@ -104,7 +103,7 @@ public final class SafetyGuard {
             }
 
             Pending p = new Pending(false, stack.getHoverName().getString(), price, SafetyConfig.buyLimit,
-                    null, screen.getMenu().containerId, slot.index, button, Screen.hasShiftDown());
+                    null, screen.getMenu().containerId, slot.index, button, mc.hasShiftDown());
             mc.schedule(() -> mc.setScreen(new SafetyConfirmScreen(p, screen)));
             return false;
         } catch (Throwable t) {
@@ -156,12 +155,12 @@ public final class SafetyGuard {
             message("Spending safety: could not repeat the action, please do it again.");
             return;
         }
-        ClickType type = p.shift() ? ClickType.QUICK_MOVE : ClickType.PICKUP;
-        mc.gameMode.handleInventoryMouseClick(p.containerId(), p.slotIndex(), p.button(), type, player);
+        ContainerInput type = p.shift() ? ContainerInput.QUICK_MOVE : ContainerInput.PICKUP;
+        mc.gameMode.handleContainerInput(p.containerId(), p.slotIndex(), p.button(), type, player);
     }
 
     static void message(String text) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.gui != null) mc.gui.getChat().addMessage(Component.literal(text));
+        if (mc.gui != null) mc.gui.getChat().addClientSystemMessage(Component.literal(text));
     }
 }

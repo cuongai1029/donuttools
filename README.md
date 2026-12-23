@@ -1,15 +1,15 @@
-# DonutTools (Fabric 1.21.4)
+# DonutTools (Fabric 26.1.2)
 
 Mod client gồm: **Spending Safety** (cảnh báo /pay và mua đồ đắt), **menu đẹp có animation**, và **20 mini game** trong Tools.
 
 ## Build
-Cần Java 21 và Gradle 8.11+ (hoặc copy `gradlew` + thư mục `gradle/` từ Fabric example mod).
+Cần Java 25 và Gradle 9.4 trở lên.
 
-    gradle wrapper --gradle-version 8.12
-    ./gradlew build
+    gradle build
 
-File jar nằm ở `build/libs/donuttools-safety-1.0.0.jar` (bỏ file `-sources`). Bỏ vào `mods/` cùng Fabric API.
-Nếu Gradle báo không tìm thấy `fabric_version`, mở https://fabricmc.net/develop và sửa `gradle.properties`.
+File jar nằm trong `build/libs/` (bỏ file `-sources`). Bỏ vào `mods/` cùng Fabric API 26.1.2.
+
+Không muốn cài gì: đưa toàn bộ thư mục này lên một repo GitHub, mở tab Actions, chờ chạy xong rồi tải jar ở mục Artifacts.
 
 ## Dùng
 - Phím **Right Shift** hoặc lệnh `/dt` mở menu.

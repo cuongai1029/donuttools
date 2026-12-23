@@ -1,7 +1,7 @@
 package com.mrdon.donuttools;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -55,20 +55,20 @@ public class SafetyConfirmScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        super.renderBackground(g, mouseX, mouseY, delta);
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float delta) {
+        super.extractBackground(g, mouseX, mouseY, delta);
         int cx = this.width / 2;
         int top = this.height / 2 - 58;
         int bottom = this.height / 2 + 62;
         g.fill(cx - 140, top - 2, cx + 140, bottom + 2, 0xFFB03030);
         g.fill(cx - 138, top, cx + 138, bottom, 0xF0101418);
 
-        g.drawCenteredString(this.font, "SPENDING WARNING", cx, top + 10, 0xFFFF5555);
-        g.drawCenteredString(this.font,
+        g.centeredText(this.font, "SPENDING WARNING", cx, top + 10, 0xFFFF5555);
+        g.centeredText(this.font,
                 pending.pay() ? "This /pay is over your limit." : "This purchase is over your limit.",
                 cx, top + 28, 0xFFFFFFFF);
-        g.drawCenteredString(this.font, fit(pending.what(), 250), cx, top + 42, 0xFFDDDDDD);
-        g.drawCenteredString(this.font,
+        g.centeredText(this.font, fit(pending.what(), 250), cx, top + 42, 0xFFDDDDDD);
+        g.centeredText(this.font,
                 "Amount: " + Money.format(pending.amount()) + "   |   Limit: " + Money.format(pending.limit()),
                 cx, top + 58, 0xFFFFD866);
     }

@@ -4,7 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import com.mrdon.donuttools.ui.DtScreen;
 import net.minecraft.client.Minecraft;
@@ -15,33 +15,33 @@ public final class SafetyCommand {
 
     public static void register(CommandDispatcher<FabricClientCommandSource> d) {
         for (String name : new String[]{"dt", "donuttools"}) {
-            d.register(ClientCommandManager.literal(name).executes(c -> {
+            d.register(ClientCommands.literal(name).executes(c -> {
                 Minecraft mc = Minecraft.getInstance();
                 // open on the next tick, after the chat screen has closed
                 mc.schedule(() -> mc.setScreen(new DtScreen()));
                 return 1;
             }));
         }
-        d.register(ClientCommandManager.literal("dtsafe")
+        d.register(ClientCommands.literal("dtsafe")
                 .executes(c -> status(c))
-                .then(ClientCommandManager.literal("on").executes(c -> {
+                .then(ClientCommands.literal("on").executes(c -> {
                     SafetyConfig.enabled = true;
                     SafetyConfig.save();
                     return status(c);
                 }))
-                .then(ClientCommandManager.literal("off").executes(c -> {
+                .then(ClientCommands.literal("off").executes(c -> {
                     SafetyConfig.enabled = false;
                     SafetyConfig.save();
                     return status(c);
                 }))
-                .then(ClientCommandManager.literal("buy")
-                        .then(ClientCommandManager.argument("amount", StringArgumentType.word())
+                .then(ClientCommands.literal("buy")
+                        .then(ClientCommands.argument("amount", StringArgumentType.word())
                                 .executes(c -> setLimit(c, true))))
-                .then(ClientCommandManager.literal("pay")
-                        .then(ClientCommandManager.argument("amount", StringArgumentType.word())
+                .then(ClientCommands.literal("pay")
+                        .then(ClientCommands.argument("amount", StringArgumentType.word())
                                 .executes(c -> setLimit(c, false))))
-                .then(ClientCommandManager.literal("delay")
-                        .then(ClientCommandManager.argument("seconds", IntegerArgumentType.integer(1, 30))
+                .then(ClientCommands.literal("delay")
+                        .then(ClientCommands.argument("seconds", IntegerArgumentType.integer(1, 30))
                                 .executes(c -> {
                                     SafetyConfig.delay = IntegerArgumentType.getInteger(c, "seconds");
                                     SafetyConfig.save();

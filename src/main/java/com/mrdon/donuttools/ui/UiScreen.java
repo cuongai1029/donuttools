@@ -3,8 +3,9 @@ package com.mrdon.donuttools.ui;
 import com.mrdon.donuttools.SafetyConfig;
 import com.mrdon.donuttools.games.Gfx;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -58,12 +59,12 @@ abstract class UiScreen extends Screen {
     public boolean isPauseScreen() { return false; }
 
     @Override
-    public void renderBackground(GuiGraphics g, int a, int b, float c) {
+    public void extractBackground(GuiGraphicsExtractor g, int a, int b, float c) {
         // custom backdrop is drawn in draw()
     }
 
     @Override
-    public final void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
+    public final void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
         long now = System.nanoTime();
         if (lastNs == 0) lastNs = now;
         dt = Math.min(0.1f, (now - lastNs) / 1e9f);
@@ -77,7 +78,7 @@ abstract class UiScreen extends Screen {
         cv = new GuiCanvas(g, this.font);
         draw(cv, mouseX, mouseY);
         drawRipples();
-        super.render(g, mouseX, mouseY, partial);
+        super.extractRenderState(g, mouseX, mouseY, partial);
     }
 
     // ------------------------------------------------------------ helpers
@@ -198,7 +199,9 @@ abstract class UiScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        double mouseX = event.x(), mouseY = event.y();
+        int button = event.button();
         if (button == 0) {
             for (int i = hits.size() - 1; i >= 0; i--) {
                 Hit h = hits.get(i);
@@ -212,6 +215,6 @@ abstract class UiScreen extends Screen {
                 }
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, doubleClick);
     }
 }

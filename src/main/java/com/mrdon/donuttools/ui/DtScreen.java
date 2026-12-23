@@ -7,6 +7,7 @@ import com.mrdon.donuttools.games.Gfx;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -37,7 +38,6 @@ public final class DtScreen extends UiScreen {
         boxBuy = makeBox(86, "75m, 1.5b", v -> limitEdited(v, true));
         boxPay = makeBox(86, "75m, 1.5b", v -> limitEdited(v, false));
         boxAdd = makeBox(112, "Player name", null);
-        boxAdd.setFilter(s -> s.matches("[A-Za-z0-9_.]*"));
         boxAdd.setMaxLength(24);
         boxPrize = makeBox(150, "e.g. Netherite Sword", v -> Session.prize = v);
         boxPrize.setMaxLength(48);
@@ -116,17 +116,17 @@ public final class DtScreen extends UiScreen {
         drawBackdrop(open);
         c.alphaMul = open;
         float sc = 0.92f + 0.08f * open;
-        c.pose().pushPose();
-        c.pose().translate(width / 2f, height / 2f + (1 - open) * 10f, 0f);
-        c.pose().scale(sc, sc, 1f);
-        c.pose().translate(-width / 2f, -height / 2f, 0f);
+        c.pose().pushMatrix();
+        c.pose().translate(width / 2f, height / 2f + (1 - open) * 10f);
+        c.pose().scale(sc, sc);
+        c.pose().translate(-width / 2f, -height / 2f);
 
         drawFrame(c);
 
         float ca = Gfx.outCubic(contentT) * open;
         c.alphaMul = ca;
-        c.pose().pushPose();
-        c.pose().translate(0f, Math.round((1 - Gfx.outQuint(contentT)) * 14f), 0f);
+        c.pose().pushMatrix();
+        c.pose().translate(0f, Math.round((1 - Gfx.outQuint(contentT)) * 14f));
         switch (Session.tab) {
             case 0 -> pageSafety(c);
             case 1 -> {
@@ -136,8 +136,8 @@ public final class DtScreen extends UiScreen {
             }
             default -> pageStyle(c);
         }
-        c.pose().popPose();
-        c.pose().popPose();
+        c.pose().popMatrix();
+        c.pose().popMatrix();
         c.alphaMul = 1f;
     }
 
@@ -478,11 +478,12 @@ public final class DtScreen extends UiScreen {
     }
 
     @Override
-    public boolean keyPressed(int key, int scan, int mods) {
+    public boolean keyPressed(KeyEvent event) {
+        int key = event.key();
         if ((key == 257 || key == 335) && boxAdd != null && boxAdd.isFocused()) {
             addFromBox();
             return true;
         }
-        return super.keyPressed(key, scan, mods);
+        return super.keyPressed(event);
     }
 }

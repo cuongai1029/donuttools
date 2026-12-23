@@ -111,11 +111,11 @@ public final class GameScreen extends UiScreen {
         float pop = Gfx.outBack(t / 0.6f);
         int bw = Math.min(w - 30, 340), bh = 80;
         int bx = x + (w - bw) / 2, by = y + (h - bh) / 2;
-        c.pose().pushPose();
+        c.pose().pushMatrix();
         float sc = 0.75f + 0.25f * pop;
-        c.pose().translate(bx + bw / 2f, by + bh / 2f, 0f);
-        c.pose().scale(sc, sc, 1f);
-        c.pose().translate(-(bx + bw / 2f), -(by + bh / 2f), 0f);
+        c.pose().translate(bx + bw / 2f, by + bh / 2f);
+        c.pose().scale(sc, sc);
+        c.pose().translate(-(bx + bw / 2f), -(by + bh / 2f));
         c.round(bx - 2, by - 2, bw + 4, bh + 4, 12, Gfx.alpha(Gfx.GOLD, 0.9f * dim));
         c.round(bx, by, bw, bh, 10, 0xFF1A1508);
         c.gradient(bx + 5, by + 2, bx + bw - 5, by + bh / 2, Gfx.alpha(Gfx.GOLD, 0.20f), 0x00000000);
@@ -125,7 +125,7 @@ public final class GameScreen extends UiScreen {
         String note = match.winnerNote();
         if (note != null) c.textCentered(note, cx, by + 49, Theme.MUTED);
         c.textCentered(c.fit("Prize: " + prize, bw - 20), cx, by + (note != null ? 62 : 54), Gfx.GREEN);
-        c.pose().popPose();
+        c.pose().popMatrix();
     }
 
     private void drawConfetti(GuiCanvas c) {
