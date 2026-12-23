@@ -1,18 +1,15 @@
 {
   "schemaVersion": 1,
-  "id": "donuttools",
+  "id": "donuttools-games",
   "version": "${version}",
-  "name": "DonutTools Safety",
-  "description": "Spending safety: warns before /pay or purchases above your limits.",
+  "name": "DonutTools Games",
+  "description": "20 mini games with icons and player characters.",
   "authors": ["MrDon"],
   "environment": "client",
-  "entrypoints": {
-    "client": ["com.mrdon.donuttools.DonutToolsClient"]
-  },
-  "mixins": ["donuttools.mixins.json"],
+  "entrypoints": { "client": ["com.mrdon.dtgames.DtGamesClient"] },
   "depends": {
     "fabricloader": ">=0.19.0",
-    "minecraft": "~26.1.2",
+    "minecraft": "~26.1",
     "java": ">=25",
     "fabric-api": "*"
   }
