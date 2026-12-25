@@ -1,15 +1,16 @@
 {
   "schemaVersion": 1,
-  "id": "donuttools-games",
+  "id": "gamblekeybind",
   "version": "${version}",
-  "name": "DonutTools Games",
-  "description": "20 mini games with icons and player characters.",
-  "authors": ["MrDon"],
+  "name": "GambleKeybind",
+  "description": "Client-side keybinds that store a local Left/Right/Random selection.",
   "environment": "client",
-  "entrypoints": { "client": ["com.mrdon.dtgames.DtGamesClient"] },
+  "entrypoints": {
+    "client": ["com.example.gamblekeybind.GambleKeybind"]
+  },
   "depends": {
-    "fabricloader": ">=0.19.0",
-    "minecraft": "~26.1",
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.1.2",
     "java": ">=25",
     "fabric-api": "*"
   }
